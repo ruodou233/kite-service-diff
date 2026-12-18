@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kite-service-diff"
+version = "0.1.0"
+description = "Review Kite x402 service manifest changes offline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["ruamel.yaml>=0.18.6,<0.20", "jsonschema>=4.21,<5"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.scripts]
+kite-service-diff = "kite_diff:main"
+
+[tool.setuptools]
+packages = ["kite_diff"]
+
+[tool.setuptools.package-data]
+kite_diff = ["service.schema.json"]

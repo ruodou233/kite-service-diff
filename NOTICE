@@ -1,0 +1,6 @@
+Kite Service Diff
+Bundled schema (kite_diff/service.schema.json) and examples/weather.yaml are
+unmodified from schema/service.schema.json and services/open-meteo-weather/service.yaml
+in https://github.com/gokite-ai/kite-x402-services/tree/893a27509648b660bbba626b0da59619a94f04ab
+under Apache-2.0. examples/candidate.yaml modifies the example price.
+No affiliation with or endorsement by Kite is implied.
