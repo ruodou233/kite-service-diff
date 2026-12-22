@@ -30,6 +30,8 @@ class TestCLI(TestCase):
         self.assertEqual(actual, code, err.getvalue())
         self.assertIn(text, (err if code == 2 else out).getvalue())
         self.assertEqual((out if code == 2 else err).getvalue(), "")
+        if "base_url" in text:
+            self.assertNotIn("example.org", out.getvalue())
 
     def test_warning(self):
         self.run_diff(0, "draft, zero payout address")
@@ -53,6 +55,19 @@ class TestCLI(TestCase):
         self.run_diff(1, "Removed", old=two, new=OLD)
         self.doc["endpoints"].reverse()
         self.run_diff(0, "No changes", old=two)
+
+    def test_draft_origin_added_and_removed(self):
+        self.doc["base_url"] = "https://example.org"
+        self.run_diff(1, "base_url added")
+        self.run_diff(1, "base_url removed", old=self.new, new=OLD)
+
+    def test_live_origin_only(self):
+        self.doc.update(status="live", base_url="https://first.example.org", pay_to="0x" + "1" * 40)
+        original = self.new.with_name("live.yaml")
+        original.write_text(json.dumps(self.doc))
+        self.run_diff(0, "No changes", old=original)
+        self.doc["base_url"] = "https://second.example.org"
+        self.run_diff(1, "base_url changed", old=original)
 
     def test_network(self):
         self.doc["network"] = "eip155:2368"

@@ -21,11 +21,11 @@ The example intentionally returns **1**. The first file is a real [Kite catalog 
 
 | Exit | Meaning |
 |---|---|
-| 0 | No flagged changes. Price decreases, additions and status-only transitions are informational. |
-| 1 | Review a higher price, removed endpoint, network switch or changed payee. |
+| 0 | No flagged changes. Price decreases, endpoint additions and status-only transitions are informational. |
+| 1 | Review a higher price, removed endpoint, network switch, changed payee or added, removed or changed `base_url`. |
 | 2 | Input error. Check stderr, file names, quoted prices and addresses, matching service names and unique routes. No partial report. |
 
-Draft and zero-address notices are advisory even on exit 0. Never infer deployment readiness from the exit code. Other metadata such as upstream URLs and example bodies are outside the comparison. An endpoint rename appears as removal and addition. Prices accept up to six fractional digits. Quote decimal strings and hex addresses in YAML.
+Draft and zero-address notices are advisory even on exit 0. Never infer deployment readiness from the exit code. The service address (`base_url`) is compared literally, including case. The report signals the change without printing either URL. Other metadata such as upstream URLs and example bodies are outside the comparison. An endpoint rename appears as removal and addition. Prices accept up to six fractional digits. Quote decimal strings and hex addresses in YAML.
 
 ## Architecture and integration
 

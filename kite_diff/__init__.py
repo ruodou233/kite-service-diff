@@ -57,6 +57,14 @@ def compare(old, new, calls):
         if left.lower() != right.lower():
             review |= field != "status"
             changes.append(f"- {field}: {left} → {right}")
+    if before.get("base_url") != after.get("base_url"):
+        review = True
+        if "base_url" not in before:
+            changes.append("- base_url added")
+        elif "base_url" not in after:
+            changes.append("- base_url removed")
+        else:
+            changes.append("- base_url changed")
     for label, doc in (("Before", before), ("After", after)):
         notes = []
         if doc["status"] == "draft":
