@@ -28,8 +28,17 @@ class TestCLI(TestCase):
         with redirect_stdout(out), redirect_stderr(err):
             actual = main([str(old), str(new), "--calls", str(count)])
         self.assertEqual(actual, code, err.getvalue())
+        self.assertNotIn("Traceback", err.getvalue())
         self.assertIn(text, (err if code == 2 else out).getvalue())
         self.assertEqual((out if code == 2 else err).getvalue(), "")
+
+    def test_timestamp_overflow_is_an_input_error(self):
+        self.new.write_text(OLD.read_text().replace(
+            "forecast_days: 1", "end_date: 9999-12-31T23:59:59.9999999Z"
+        ))
+        for old, new in ((self.new, OLD), (OLD, self.new)):
+            with self.subTest(old=old, new=new):
+                self.run_diff(2, f"Invalid input: {self.new}:", old=old, new=new)
 
     def test_warning(self):
         self.run_diff(0, "draft, zero payout address")

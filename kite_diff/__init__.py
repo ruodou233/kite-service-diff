@@ -18,7 +18,11 @@ ZERO = "0x" + "0" * 40
 
 def read(path):
     try:
-        doc = YAML(typ="safe", pure=True).load(path.read_text(encoding="utf8"))
+        source = path.read_text(encoding="utf8")
+        try:
+            doc = YAML(typ="safe", pure=True).load(source)
+        except OverflowError as err:
+            raise ValueError(f"YAML value out of range: {err}") from err
         issue = next(VALIDATOR.iter_errors(doc), None)
         if issue:
             hint = " (quote this value)" if issue.validator == "type" and issue.validator_value == "string" else ""
